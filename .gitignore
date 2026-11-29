@@ -13,4 +13,11 @@ learning_log/
 # macOS
 .DS_Store
 
-.env
+# 第5回: 資料から再生成する検索DB
+.cache/rag/
+
+# 第8回: MLflow の記録
+.cache/mlflow/
+mlflow.db
+mlruns/
+mlartifacts/
