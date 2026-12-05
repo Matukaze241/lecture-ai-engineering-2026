@@ -57,10 +57,12 @@
 
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`："E100UAF6N5IBU"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：2026-12-05T13:20:28.229000+00:00 2026/12/05/[$LATEST]f00351e5f0884b8aa5b6935334368fec Using model: us.amazon.nova-lite-v1:0
+2026-12-05T13:20:31.057000+00:00 2026/12/05/[$LATEST]f00351e5f0884b8aa5b6935334368fec Bedrock response: {"output": {"message": {"content": [{"text": "こんばんは！今日はどんなことをお話ししましょうか？映画や本の感想、最近の出来事など何でも構いませんよ。何かお気に入りの話題があれば教えてくださいね。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 6, "outputTokens": 50, "totalTokens": 56, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-05T13:20:31.069000+00:00 2026/12/05/[$LATEST]f00351e5f0884b8aa5b6935334368fec REPORT RequestId: 14d88272-9bc6-4ba2-8b6d-69ad9b9026b2 Duration: 4698.49 ms    Billed Duration: 5051 ms     Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 352.38 ms
 
 ```text
 
@@ -74,7 +76,9 @@
 
 - どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - やったこと：
-- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：動作については、STEP 5でチャットボットに質問を送信し、CloudWatch Logsで実行ログを確認した。2026年12月5日22時20分28秒（日本時間）の実行では、Amazon Nova Lite（us.amazon.nova-lite-v1:0）が使用され、入力6トークン、出力50トークン、合計56トークンであった。Lambdaの実行時間は約4.70秒であり、日本語の応答が正常に返されたことを確認した。
+
+月額試算については、利用者100人が1日10回、月20日利用すると仮定し、月間質問数を20,000回とした。STEP 5で確認したログを基に、1回当たりの入力トークン数を6、出力トークン数を50と仮定した。使用モデルは us.amazon.nova-lite-v1:0 であり、入力単価を100万トークン当たり0.06米ドル、出力単価を100万トークン当たり0.24米ドルとして計算した。その結果、推論料金は月額約0.25米ドルとなった。
 - AI ツールを使った箇所と、自分で確かめた範囲：
 - 気づき・疑問：
 
