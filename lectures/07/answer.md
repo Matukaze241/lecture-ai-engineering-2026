@@ -75,7 +75,7 @@
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
 - どこまで進んだか：基礎 
-- やったこと：
+- やったこと：初回デプロイを完了し、動作を確かめる。
 - 基礎の記録（動作・公開範囲・構成・月額試算）：動作については、STEP 5でチャットボットに質問を送信し、CloudWatch Logsで実行ログを確認した。2026年12月5日22時20分28秒（日本時間）の実行では、Amazon Nova Lite（us.amazon.nova-lite-v1:0）が使用され、入力6トークン、出力50トークン、合計56トークンであった。Lambdaの実行時間は約4.70秒であり、日本語の応答が正常に返されたことを確認した。
 構成については、フロントエンドをAmazon S3に配置し、Amazon CloudFrontを通じて配信する構成となっている。認証にはAmazon Cognito User Poolを利用し、チャット画面へのログインを行う。チャットのリクエストはAmazon API Gatewayを経由してAWS Lambda（simplechat-chat）に送信され、LambdaからAmazon BedrockのAmazon Nova Lite（us.amazon.nova-lite-v1:0）を呼び出して応答を生成する。LambdaにはBedrockを利用するためのIAMロール・ポリシーが設定されている。また、Lambdaの実行状況やモデルの応答はAmazon CloudWatch Logsで確認できる。
 公開範囲については、Cognito認証としており、自分のメールアドレスとパスワードが必要となるため、基本的に自分の認証情報を持つユーザーに利用が制限される。
