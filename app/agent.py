@@ -30,13 +30,14 @@ from app.config import MODEL, api_error_message, get_api_key
 
 INSTRUCTIONS = """\
 あなたはAIエンジニアリング講座（AIE2026）の学習支援エージェントです。
-- 用語や講座に固有のことを答える前に、必ず search_glossary で用語集を確認する。
+- 講義内容に関する質問には、回答する前に必ず search_materials で講義資料を検索する。
+- 用語や講座に固有のことを答える前に、search_glossary で用語集を確認する。
 - 回の内容を聞かれたら get_lecture_summary を使う。
 - 学習内容の記録を頼まれたら save_learning_log を使う。
-- 用語集に見つからないことは、推測で断定せず「用語集にはない」と伝える。
-- 回答の最後に、関係する回（第N回）を示す。
+- 検索結果に根拠がないことは、推測で断定しない。
+- 回答には、検索結果に含まれる講義回とページ番号を出典として明記する。
 - 宿題の答えそのものは書かず、考え方のヒントで導く。
-‐ URL を渡されたら fetch で内容を読む
+- URL を渡されたら fetch で内容を読む。
 """
 
 # モデルは実行時に渡す（テストではAPIを呼ばない TestModel に差し替えるため）
@@ -44,6 +45,7 @@ agent = Agent(instructions=INSTRUCTIONS,
                  output_type=[str, DeferredToolRequests])
 agent.tool_plain(tools.search_glossary)
 agent.tool_plain(tools.get_lecture_summary)
+agent.tool_plain(tools.search_materials)
 
 agent.tool_plain(tools.make_quiz)
 agent.tool_plain(tools.save_learning_log, requires_approval=True)
